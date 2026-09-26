@@ -22,9 +22,22 @@ func _read_xml(xml_file: String) -> void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_read_xml("res://assets/xmls/gdshader.xml")
-	_load_shader("res://src/UI/rect2.gdshader")
+	#_load_shader("res://src/UI/rect2.gdshader")
+	#get_viewport().focus_entered.connect(_on_window_focus_in)
+	#get_viewport().focus_exited.connect(_on_window_focus_out)
 	pass # Replace with function body.
 
+func _on_window_focus_in() -> void:
+	visible = true
+	pass
+
+func _on_window_focus_out() -> void:
+	visible = false
+	pass
+
+func _change_current_filename(path: String) -> void:
+	$CurrentFileName.text = path
+	pass
 
 func _on_open_file_pressed() -> void:
 	$OpenFileDialog.popup()
@@ -40,6 +53,8 @@ func _on_open_file_dialog_file_selected(path: String) -> void:
 	var f: FileAccess = FileAccess.open(path, FileAccess.READ)
 	$Code.text = f.get_as_text()
 	current_file_name = path
+	_change_current_filename(path)
+	_load_shader(path)
 	pass # Replace with function body.
 
 
@@ -47,6 +62,7 @@ func _on_save_file_as_dialog_file_selected(path: String) -> void:
 	var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	f.store_string($Code.text)
 	current_file_name = path
+	_change_current_filename(path)
 	pass # Replace with function body.
 
 
@@ -64,13 +80,14 @@ func _on_decrease_font_pressed() -> void:
 	pass # Replace with function body.
 
 func _load_shader(shader_file: String) -> void:
-	var f: FileAccess = FileAccess.open(shader_file, FileAccess.READ)
-	var shader_text: String = f.get_as_text()
-	var shader_material: ShaderMaterial = ShaderMaterial.new()
-	var shader: Shader = Shader.new()
-	shader.code = shader_text
-	shader_material.shader = shader
-	$Canvas.material = shader_material
+	if not shader_file.is_empty():
+		var f: FileAccess = FileAccess.open(shader_file, FileAccess.READ)
+		var shader_text: String = f.get_as_text()
+		var shader_material: ShaderMaterial = ShaderMaterial.new()
+		var shader: Shader = Shader.new()
+		shader.code = shader_text
+		shader_material.shader = shader
+		$Canvas.material = shader_material
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -84,3 +101,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				_load_shader(current_file_name)
 			#print("Saving at... ", current_file_name)
 			pass
+
+
+func _on_new_shader_pressed() -> void:
+	$Code.text = ""
+	current_file_name = ""
+	pass # Replace with function body.

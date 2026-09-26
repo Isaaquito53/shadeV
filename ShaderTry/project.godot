@@ -54,3 +54,11 @@ save={
 
 2d/physics_engine="Dummy"
 3d/physics_engine="Dummy"
+
+[rendering]
+
+occlusion_culling/bvh_build_quality=0
+occlusion_culling/jitter_projection=false
+environment/ssao/quality=0
+environment/glow/upscale_mode=0
+environment/volumetric_fog/use_filter=0

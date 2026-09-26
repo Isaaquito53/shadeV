@@ -11,8 +11,8 @@ float randomNumber(vec2 st){
 
 void fragment() {
 	// Called for every pixel the material is visible on.
-	float r = randomNumber(UV);
-	COLOR.xyz=vec3(r,r,1.-r);
+	float r = 0.0;
+	COLOR.xyz=vec3(r,1.-r,1.-r);
 }
 
 //void light() {

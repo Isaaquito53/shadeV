@@ -8,6 +8,7 @@
 number_color = Color(1, 1, 0.78, 1)
 symbol_color = Color(0.49019608, 0.67058825, 0.92156863, 1)
 function_color = Color(1, 0.5, 1, 1)
+member_variable_color = Color(1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jtxs2"]
 
@@ -71,6 +72,24 @@ theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 32
 text = "Save File As..."
 
+[node name="NewShader" type="Button" parent="." unique_id=982505955]
+layout_mode = 0
+offset_left = 248.0
+offset_right = 372.0
+offset_bottom = 32.0
+theme_override_fonts/font = ExtResource("1_1mc41")
+theme_override_font_sizes/font_size = 32
+text = "New Shader"
+
+[node name="Mode" type="Button" parent="." unique_id=61349584]
+layout_mode = 0
+offset_left = 372.0
+offset_right = 432.0
+offset_bottom = 32.0
+theme_override_fonts/font = ExtResource("1_1mc41")
+theme_override_font_sizes/font_size = 32
+text = "Mode"
+
 [node name="OpenFileDialog" type="FileDialog" parent="." unique_id=33303964]
 oversampling_override = 1.0
 title = "Open a File"
@@ -107,8 +126,20 @@ theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 32
 text = "-"
 
+[node name="CurrentFileName" type="Label" parent="." unique_id=397579558]
+layout_mode = 0
+offset_left = 448.0
+offset_top = -1.0
+offset_right = 628.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("1_1mc41")
+theme_override_font_sizes/font_size = 24
+text = "Current File name"
+vertical_alignment = 1
+
 [connection signal="pressed" from="OpenFile" to="." method="_on_open_file_pressed"]
 [connection signal="pressed" from="SaveFile" to="." method="_on_save_file_pressed"]
+[connection signal="pressed" from="NewShader" to="." method="_on_new_shader_pressed"]
 [connection signal="file_selected" from="OpenFileDialog" to="." method="_on_open_file_dialog_file_selected"]
 [connection signal="file_selected" from="SaveFileAsDialog" to="." method="_on_save_file_as_dialog_file_selected"]
 [connection signal="pressed" from="IncreaseFont" to="." method="_on_increase_font_pressed"]
