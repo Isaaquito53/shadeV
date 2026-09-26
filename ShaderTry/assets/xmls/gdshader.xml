@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<NotepadPlus>
+	<AutoComplete>
+		<Environment ignoreCase="no" startFunc="(" stopFunc=")" paramSeparator="," additionalWordChar = "." />
+		<!-- builtin keywords -->
+		<KeyWord name="if" />
+		<KeyWord name="else" />
+		<KeyWord name="while" />
+		<KeyWord name="do" />
+		<KeyWord name="for" />
+		<KeyWord name="switch" />
+		<KeyWord name="case" />
+		<KeyWord name="break" />
+		<KeyWord name="return" />
+		
+		<KeyWord name="in" />
+		<KeyWord name="out" />
+		<KeyWord name="inout" />
+		<KeyWord name="varying" />
+		<KeyWord name="shader_type" />
+		<KeyWord name="uniform" />
+		
+		<KeyWord name="void" />
+		
+		<KeyWord name="bool" />
+		<KeyWord name="true" />
+		<KeyWord name="false" />
+		
+		<KeyWord name="const" />
+		<KeyWord name="struct" />
+		
+		<KeyWord name="bvec2" />
+		<KeyWord name="bvec3" />
+		<KeyWord name="bvec4" />
+		
+		<KeyWord name="int" />
+		
+		<KeyWord name="ivec2" />
+		<KeyWord name="ivec3" />
+		<KeyWord name="ivec4" />
+		
+		<KeyWord name="uint" />
+		
+		<KeyWord name="uvec2" />
+		<KeyWord name="uvec3" />
+		<KeyWord name="uvec4" />
+		
+		<KeyWord name="float" />
+		
+		<KeyWord name="vec2" />
+		<KeyWord name="vec3" />
+		<KeyWord name="vec4" />
+		
+		<KeyWord name="mat2" />
+		<KeyWord name="mat3" />
+		<KeyWord name="mat4" />
+		
+		<KeyWord name="sampler2D" />
+		<KeyWord name="isampler2D" />
+		<KeyWord name="usampler2D" />
+		
+		<KeyWord name="sampler2DArray" />
+		<KeyWord name="isampler2DArray" />
+		<KeyWord name="usampler2DArray" />
+		
+		<KeyWord name="sampler3D" />
+		<KeyWord name="isampler3D" />
+		<KeyWord name="usampler3D" />
+		
+		<KeyWord name="samplerCube" />
+		<KeyWord name="samplerCubeArray" />
+		<KeyWord name="samplerExternalOES" />
+		
+		
+		<KeyWord name="blend_mix" />
+		<KeyWord name="blend_add" />
+		<KeyWord name="blend_sub" />
+		<KeyWord name="blend_mul" />
+		<KeyWord name="blend_premul_alpha" />
+		<KeyWord name="blend_disabled" />
+		<KeyWord name="unshaded" />
+		<KeyWord name="light_only" />
+		<KeyWord name="skip_vertex_transform" />
+		<KeyWord name="world_vertex_coords" />
+		
+		
+		<KeyWord name="TIME" />
+		<KeyWord name="PI" />
+		<KeyWord name="TAU" />
+		<KeyWord name="E" />
+		
+		
+		<KeyWord name="MODEL_MATRIX" />
+		<KeyWord name="CANVAS_MATRIX" />
+		<KeyWord name="SCREEN_MATRIX" />
+		<KeyWord name=" INSTANCE_ID" />
+		<KeyWord name="INSTANCE_CUSTOM" />
+		<KeyWord name="AT_LIGHT_PASS" />
+		<KeyWord name="TEXTURE_PIXEL_SIZE" />
+		<KeyWord name="VERTEX" />
+		<KeyWord name="VERTEX_ID" />
+		<KeyWord name="UV" />
+		<KeyWord name="COLOR" />
+		<KeyWord name="POINT_SIZE" />
+		<KeyWord name="CUSTOM0" />
+		<KeyWord name="CUSTOM1" />
+		
+		
+		<KeyWord name="FRAGCOORD" />
+		<KeyWord name="SCREEN_PIXEL_SIZE" />
+		<KeyWord name="REGION_RECT" />
+		<KeyWord name="POINT_COORD" />
+		<KeyWord name="TEXTURE" />
+		<KeyWord name="TEXTURE_PIXEL_SIZE" />
+		<KeyWord name="AT_LIGHT_PASS" />
+		<KeyWord name="SPECULAR_SHININESS_TEXTURE" />
+		<KeyWord name="SPECULAR_SHININESS" />
+		<KeyWord name="UV" />
+		<KeyWord name="SCREEN_UV" />
+		<KeyWord name="SCREEN_TEXTURE" />
+		<KeyWord name="NORMAL" />
+		<KeyWord name="NORMAL_TEXTURE" />
+		<KeyWord name="NORMAL_MAP" />
+		<KeyWord name="NORMAL_MAP_DEPTH" />
+		<KeyWord name="VERTEX" />
+		<KeyWord name="SHADOW_VERTEX" />
+		<KeyWord name="LIGHT_VERTEX" />
+		<KeyWord name="COLOR" />
+		
+		<KeyWord name="FRAGCOORD" />
+		<KeyWord name="NORMAL" />
+		<KeyWord name="COLOR" />
+		<KeyWord name="UV" />
+		<KeyWord name="TEXTURE" />
+		<KeyWord name="TEXTURE_PIXEL_SIZE" />
+		<KeyWord name="SCREEN_UV" />
+		<KeyWord name="POINT_COORD" />
+		<KeyWord name="LIGHT_COLOR" />
+		<KeyWord name="LIGHT_ENERGY" />
+		<KeyWord name="LIGHT_POSITION" />
+		<KeyWord name="LIGHT_DIRECTION" />
+		<KeyWord name="LIGHT_IS_DIRECTIONAL" />
+		<KeyWord name="LIGHT_VERTEX" />
+		<KeyWord name="LIGHT" />
+		<KeyWord name="SPECULAR_SHININESS" />
+		<KeyWord name="SHADOW_MODULATE" />
+	</AutoComplete>
+</NotepadPlus>

@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://cduf28s8kxvme"]
+
+[ext_resource type="FontFile" uid="uid://b5siosoia0qwt" path="res://assets/Fonts/Kenney Pixel.ttf" id="1_1mc41"]
+[ext_resource type="Script" uid="uid://cdxk25lpxptg3" path="res://src/UI/ui.gd" id="1_jtxs2"]
+[ext_resource type="Script" uid="uid://d4jnhjsdc30qd" path="res://src/UI/Code.gd" id="1_kgw55"]
+
+[sub_resource type="CodeHighlighter" id="CodeHighlighter_70r1m"]
+number_color = Color(1, 1, 0.78, 1)
+symbol_color = Color(0.49019608, 0.67058825, 0.92156863, 1)
+function_color = Color(1, 0.5, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jtxs2"]
+
+[node name="UI" type="Control" unique_id=1333325781]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jtxs2")
+
+[node name="Code" type="CodeEdit" parent="." unique_id=148993001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 48.0
+offset_right = -620.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_1mc41")
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Your shader code goes here"
+minimap_draw = true
+syntax_highlighter = SubResource("CodeHighlighter_70r1m")
+highlight_all_occurrences = true
+highlight_current_line = true
+gutters_draw_line_numbers = true
+indent_size = 8
+auto_brace_completion_enabled = true
+auto_brace_completion_highlight_matching = true
+script = ExtResource("1_kgw55")
+
+[node name="Canvas" type="ColorRect" parent="." unique_id=519633626]
+material = SubResource("ShaderMaterial_jtxs2")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 550.0
+offset_top = 48.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OpenFile" type="Button" parent="." unique_id=1944326766]
+layout_mode = 0
+offset_right = 73.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("1_1mc41")
+theme_override_font_sizes/font_size = 32
+text = "Open File..."
+
+[node name="SaveFile" type="Button" parent="." unique_id=1504926254]
+layout_mode = 0
+offset_left = 110.0
+offset_right = 221.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("1_1mc41")
+theme_override_font_sizes/font_size = 32
+text = "Save File As..."
+
+[node name="OpenFileDialog" type="FileDialog" parent="." unique_id=33303964]
+oversampling_override = 1.0
+title = "Open a File"
+position = Vector2i(288, 93)
+file_mode = 0
+display_mode = 1
+access = 2
+filters = PackedStringArray("*.gdshader")
+
+[node name="SaveFileAsDialog" type="FileDialog" parent="." unique_id=733540765]
+oversampling_override = 1.0
+position = Vector2i(288, 93)
+display_mode = 1
+access = 2
+filters = PackedStringArray("*.gdshader")
+
+[node name="IncreaseFont" type="Button" parent="." unique_id=876161385]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 600.0
+offset_right = 500.0
+offset_bottom = 632.0
+theme_override_fonts/font = ExtResource("1_1mc41")
+theme_override_font_sizes/font_size = 32
+text = "+"
+
+[node name="DecreaseFont" type="Button" parent="." unique_id=670481224]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 600.0
+offset_right = 532.0
+offset_bottom = 632.0
+theme_override_fonts/font = ExtResource("1_1mc41")
+theme_override_font_sizes/font_size = 32
+text = "-"
+
+[connection signal="pressed" from="OpenFile" to="." method="_on_open_file_pressed"]
+[connection signal="pressed" from="SaveFile" to="." method="_on_save_file_pressed"]
+[connection signal="file_selected" from="OpenFileDialog" to="." method="_on_open_file_dialog_file_selected"]
+[connection signal="file_selected" from="SaveFileAsDialog" to="." method="_on_save_file_as_dialog_file_selected"]
+[connection signal="pressed" from="IncreaseFont" to="." method="_on_increase_font_pressed"]
+[connection signal="pressed" from="DecreaseFont" to="." method="_on_decrease_font_pressed"]
