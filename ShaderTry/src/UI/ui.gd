@@ -6,7 +6,7 @@ extends Control
 @export var xml_file: String
 """
 
-@onready var code_keywords: CodeHighlighter = $Code.syntax_highlighter
+@onready var code_keywords: CodeHighlighter = get_node("Code").syntax_highlighter
 
 var keyword_color: Color = Color(1.0, 0.502, 0.0, 1.0)
 var current_file_name: String = ""
@@ -27,8 +27,59 @@ func _read_xml(xml_file: String) -> void:
 	pass
 """
 
+func _change_error_message(message: String) -> void:
+	$ErrorInfoLabel.text = message
+	pass
+
+class CustomLogger extends Logger:
+	# Note that this method is not called for messages that use
+	# `push_error()` and `push_warning()`, even though these are printed to stderr.
+	func _log_message(message: String, error: bool) -> void:
+		# Do something with `message`.
+		# `error` is `true` for messages printed to the standard error stream (stderr) with `print_error()`.
+		# Note that this method will be called from threads other than the main thread, possibly at the same
+		# time, so you will need to have some kind of thread-safety as part of it, like a Mutex.
+		print("Log message: ", message)
+		pass
+
+	func _log_error(
+			function: String,
+			file: String,
+			line: int,
+			code: String,
+			rationale: String,
+			editor_notify: bool,
+			error_type: int,
+			script_backtraces: Array[ScriptBacktrace]
+	) -> void:
+		# Do something with the error. The error text is in `rationale`.
+		# See the Logger class reference for details on other parameters.
+		# Note that this method will be called from threads other than the main thread, possibly at the same
+		# time, so you will need to have some kind of thread-safety as part of it, like a Mutex.
+		if error_type == ERROR_TYPE_SHADER:
+			var error_message: String = "Error at: Line:"+ str(line)+ ". " + code
+			#print(error_message)
+			#print(code)
+			Ui._change_error_message(error_message)
+		"""
+		else:
+			print(file)
+			print(function)
+			print(line)
+			print(code)
+			print(rationale)
+		"""
+		pass
+
+# Use `_init()` to initialize the logger as early as possible, which ensures that messages
+# printed early are taken into account. However, even when using `_init()`, the engine's own
+# initialization messages are not accessible.
+func _init() -> void:
+	OS.add_logger(CustomLogger.new())
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$ErrorInfoLabel.text = ""
 	#xml_file = "res://assets/xmls/gdshader.xml"
 	#_read_xml()
 	#_load_shader("res://src/UI/rect2.gdshader")
@@ -89,6 +140,7 @@ func _on_decrease_font_pressed() -> void:
 	pass
 
 func _load_shader(shader_file: String) -> void:
+	$ErrorInfoLabel.text = ""
 	if not shader_file.is_empty():
 		var f: FileAccess = FileAccess.open(shader_file, FileAccess.READ)
 		var shader_text: String = f.get_as_text()
