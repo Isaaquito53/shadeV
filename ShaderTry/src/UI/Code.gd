@@ -1,8 +1,8 @@
 extends CodeEdit
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	"""
 	auto_brace_completion_enabled = true
 	auto_brace_completion_highlight_matching = true
 	#code_completion_enabled = true
@@ -25,4 +25,9 @@ func _ready() -> void:
 	add_comment_delimiter("//","",true)
 	add_comment_delimiter("/*","*/",false)
 	set_code_region_tags("{", "}")
-	pass # Replace with function body.
+	"""
+	# I think there is a bug when using a pre-created CodeHighlighter resource as a SyntaxHighlighter.
+	# The problem is that, even if you have a keyword_colors dictionary assigned it empties when you execute the app.
+	# So I found a solution. If you add a new keyword_color to the dictionary manually, then it doesn't empty.
+	# You can prove this by adding "print(syntax_highlighter.get_keyword_colors()".
+	pass
