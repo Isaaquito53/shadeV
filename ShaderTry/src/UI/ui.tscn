@@ -3,12 +3,7 @@
 [ext_resource type="FontFile" uid="uid://b5siosoia0qwt" path="res://assets/Fonts/Kenney Pixel.ttf" id="1_1mc41"]
 [ext_resource type="Script" uid="uid://cdxk25lpxptg3" path="res://src/UI/ui.gd" id="1_jtxs2"]
 [ext_resource type="Script" uid="uid://d4jnhjsdc30qd" path="res://src/UI/Code.gd" id="1_kgw55"]
-
-[sub_resource type="CodeHighlighter" id="CodeHighlighter_70r1m"]
-number_color = Color(1, 1, 0.78, 1)
-symbol_color = Color(0.49019608, 0.67058825, 0.92156863, 1)
-function_color = Color(1, 0.5, 1, 1)
-member_variable_color = Color(1, 1, 1, 1)
+[ext_resource type="CodeHighlighter" uid="uid://dhvthpsp72fl2" path="res://assets/syntax_highlights/gdshader_highlighter.tres" id="3_70r1m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jtxs2"]
 
@@ -34,7 +29,7 @@ theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 32
 placeholder_text = "Your shader code goes here"
 minimap_draw = true
-syntax_highlighter = SubResource("CodeHighlighter_70r1m")
+syntax_highlighter = ExtResource("3_70r1m")
 highlight_all_occurrences = true
 highlight_current_line = true
 gutters_draw_line_numbers = true

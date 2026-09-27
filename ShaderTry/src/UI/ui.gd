@@ -1,10 +1,17 @@
+#@tool
 extends Control
+
+"""
+@export_tool_button("Load xml syntax higlights") var load_xml_button: Callable = _read_xml
+@export var xml_file: String
+"""
 
 @onready var code_keywords: CodeHighlighter = $Code.syntax_highlighter
 
 var keyword_color: Color = Color(1.0, 0.502, 0.0, 1.0)
 var current_file_name: String = ""
 
+"""
 func _read_xml(xml_file: String) -> void:
 	var parser: XMLParser = XMLParser.new()
 	parser.open(xml_file)
@@ -18,14 +25,16 @@ func _read_xml(xml_file: String) -> void:
 				code_keywords.add_keyword_color(attributes_dict["name"], keyword_color)
 				#print(">>> ", attributes_dict["name"], " added")
 	pass
+"""
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_read_xml("res://assets/xmls/gdshader.xml")
+	#xml_file = "res://assets/xmls/gdshader.xml"
+	#_read_xml()
 	#_load_shader("res://src/UI/rect2.gdshader")
 	#get_viewport().focus_entered.connect(_on_window_focus_in)
 	#get_viewport().focus_exited.connect(_on_window_focus_out)
-	pass # Replace with function body.
+	pass
 
 func _on_window_focus_in() -> void:
 	visible = true
@@ -55,7 +64,7 @@ func _on_open_file_dialog_file_selected(path: String) -> void:
 	current_file_name = path
 	_change_current_filename(path)
 	_load_shader(path)
-	pass # Replace with function body.
+	pass
 
 
 func _on_save_file_as_dialog_file_selected(path: String) -> void:
@@ -63,21 +72,21 @@ func _on_save_file_as_dialog_file_selected(path: String) -> void:
 	f.store_string($Code.text)
 	current_file_name = path
 	_change_current_filename(path)
-	pass # Replace with function body.
+	pass
 
 
 func _on_increase_font_pressed() -> void:
 	var font_size: int = $Code.get_theme_font_size("font_size")
 	if font_size+16 < 64:
 		$Code.add_theme_font_size_override("font_size", font_size+16)
-	pass # Replace with function body.
+	pass
 
 
 func _on_decrease_font_pressed() -> void:
 	var font_size: int = $Code.get_theme_font_size("font_size")
 	if font_size-16 > 0:
 		$Code.add_theme_font_size_override("font_size", font_size-16)
-	pass # Replace with function body.
+	pass
 
 func _load_shader(shader_file: String) -> void:
 	if not shader_file.is_empty():
@@ -90,7 +99,7 @@ func _load_shader(shader_file: String) -> void:
 		$Canvas.material = shader_material
 	pass
 
-func _unhandled_input(event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_pressed("control"):
 		if Input.is_action_just_pressed("save"):
 			if current_file_name.is_empty():
@@ -106,4 +115,4 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_new_shader_pressed() -> void:
 	$Code.text = ""
 	current_file_name = ""
-	pass # Replace with function body.
+	pass
