@@ -28,6 +28,20 @@ func _read_xml(xml_file: String) -> void:
 
 # var current_file_name - current filename used to display it and manage the code and shader
 var current_file_name: String = ""
+var canvas_item_shader_template: String = "shader_type canvas_item;
+void vertex() {
+	// Called for every vertex the material is visible on.
+}
+
+void fragment() {
+	// Called for every pixel the material is visible on.
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
 
 
 # > CUSTOM LOGGER ----------------------------------------------------------------------------------
@@ -78,8 +92,12 @@ func _init() -> void:
 # > SHADER MENU ------------------------------------------------------------------------------------
 # func _setup_shader_menu() - Used to add items and connet the "id_pressed" signal
 func _setup_shader_menu() -> void:
+	$ShaderMenu.get_popup().add_theme_font_size_override("font_size", 24)
+	var font:FontFile = load("res://assets/Fonts/Kenney Pixel.ttf")
+	$ShaderMenu.get_popup().add_theme_font_override("font", font)
 	# Create options
 	$ShaderMenu.get_popup().add_item("Create New empty Shader")
+	$ShaderMenu.get_popup().add_item("Load Shader Template")
 	$ShaderMenu.get_popup().add_item("Screenshot")
 	# Connet to decision function
 	$ShaderMenu.get_popup().id_pressed.connect(_on_shader_items_pressed)
@@ -90,21 +108,31 @@ func _on_shader_items_pressed(id: int) -> void:
 	if id == 0:
 		_create_new_shader()
 	elif id == 1:
+		$ErrorInfoLabel.text = ""
+		$Code.text = ""
+		_change_current_filename("","No shader file selected")
+		var shader_template: String = canvas_item_shader_template
+		_load_shader_from_code(shader_template)
+		$Code.text = shader_template
+	elif id == 2:
 		$SaveScreenshotDialog.popup()
 		#$SaveScreenshotDialog.popup()
 	pass
 
 # func _change_current_filename - Used when the shader is changed
-func _change_current_filename(path: String) -> void:
-	$CurrentFileName.text = path
+func _change_current_filename(path: String, message: String = "") -> void:
+	current_file_name = path
+	if message.is_empty():
+		$CurrentFileName.text = path
+	else:
+		$CurrentFileName.text = message
 	pass
 
 # func _create_new_shader() - Used to create a blank shader
 func _create_new_shader() -> void:
 	$Code.text = ""
-	current_file_name = ""
-	_change_current_filename(current_file_name)
-	_load_shader(current_file_name)
+	_change_current_filename("","No shader file selected")
+	_load_shader_from_file(current_file_name)
 	pass
 
 # func _on_save_screenshot_dialog_file_selected - Called to choose the screenshot path.
@@ -134,9 +162,18 @@ func _on_decrease_font_pressed() -> void:
 	pass
 
 # > SHADER LOADING ---------------------------------------------------------------------------------
-# func _load_shader - Loads the shader_file as a .gdshader. If it has an error it will be displayed 
+# func _load_shader_from_code - Loads the shader_code. If it has an error it will be displayed 
+func _load_shader_from_code(shader_code: String) -> void:
+	var shader_material: ShaderMaterial = ShaderMaterial.new()
+	var shader: Shader = Shader.new()
+	shader.code = shader_code
+	shader_material.shader = shader
+	$Canvas.material = shader_material
+	pass
+
+# func _load_shader_from_file - Loads the shader_file as a .gdshader. 
 # anyways.
-func _load_shader(shader_file: String) -> void:
+func _load_shader_from_file(shader_file: String) -> void:
 	var f: FileAccess
 	var shader_text: String
 	if shader_file.is_empty():
@@ -146,11 +183,8 @@ func _load_shader(shader_file: String) -> void:
 		$ErrorInfoLabel.text = ""
 		f = FileAccess.open(shader_file, FileAccess.READ)
 		shader_text = f.get_as_text()
-	var shader_material: ShaderMaterial = ShaderMaterial.new()
-	var shader: Shader = Shader.new()
-	shader.code = shader_text
-	shader_material.shader = shader
-	$Canvas.material = shader_material
+		f.close()
+	_load_shader_from_code(shader_text)
 	pass
 
 # func _on_open_file_dialog_file_selected - Called to show an "OpenFile" dialog. 
@@ -158,9 +192,9 @@ func _load_shader(shader_file: String) -> void:
 func _on_open_file_dialog_file_selected(path: String) -> void:
 	var f: FileAccess = FileAccess.open(path, FileAccess.READ)
 	$Code.text = f.get_as_text()
-	current_file_name = path
+	f.close()
 	_change_current_filename(path)
-	_load_shader(path)
+	_load_shader_from_file(path)
 	pass
 
 # func _on_save_file_as_dialog_file_selected - Called to show an "SaveAFile" dialog. 
@@ -168,8 +202,9 @@ func _on_open_file_dialog_file_selected(path: String) -> void:
 func _on_save_file_as_dialog_file_selected(path: String) -> void:
 	var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	f.store_string($Code.text)
-	current_file_name = path
+	f.close()
 	_change_current_filename(path)
+	_load_shader_from_file(current_file_name)
 	pass
 
 # func _on_open_file_pressed() - Called when the OpenFile option is pressed.
@@ -186,11 +221,11 @@ func _on_save_file_pressed() -> void:
 
 # Called when the node enters the scene tree for the first time ------------------------------------
 func _ready() -> void:
-	$ErrorInfoLabel.text = "No shader selected or programmed"
+	_create_new_shader()
 	_setup_shader_menu()
 	#xml_file = "res://assets/xmls/gdshader.xml"
 	#_read_xml()
-	#_load_shader("res://src/UI/rect2.gdshader")
+	#_load_shader_from_file("res://src/UI/rect2.gdshader")
 	#get_viewport().focus_entered.connect(_on_window_focus_in)
 	#get_viewport().focus_exited.connect(_on_window_focus_out)
 	pass
@@ -211,9 +246,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 		if Input.is_action_just_pressed("save"):
 			if current_file_name.is_empty():
 				_on_save_file_pressed()
-				_load_shader(current_file_name)
 			else:
 				_on_save_file_as_dialog_file_selected(current_file_name)
-				_load_shader(current_file_name)
 			#print("Saving at... ", current_file_name)
 			pass
