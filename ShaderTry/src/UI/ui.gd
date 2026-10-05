@@ -47,7 +47,7 @@ void fragment() {
 # > CUSTOM LOGGER ----------------------------------------------------------------------------------
 # func _change_error_message - used to display an error info message
 func _change_error_message(message: String) -> void:
-	$ErrorInfoLabel.text = message
+	$Canvas/ErrorInfoLabel.text = message
 	pass
 # class CustomLogger - used to manage compile shader errors and inform the user
 class CustomLogger extends Logger:
@@ -96,8 +96,6 @@ func _setup_shader_menu() -> void:
 	var font:FontFile = load("res://assets/Fonts/Kenney Pixel.ttf")
 	$ShaderMenu.get_popup().add_theme_font_override("font", font)
 	# Create options
-	$ShaderMenu.get_popup().add_item("Create New empty Shader")
-	$ShaderMenu.get_popup().add_item("Load Shader Template")
 	$ShaderMenu.get_popup().add_item("Screenshot")
 	# Connet to decision function
 	$ShaderMenu.get_popup().id_pressed.connect(_on_shader_items_pressed)
@@ -106,15 +104,6 @@ func _setup_shader_menu() -> void:
 # func _on_shader_items_pressed - called when an item inside ShaderMenu is clicked
 func _on_shader_items_pressed(id: int) -> void:
 	if id == 0:
-		_create_new_shader()
-	elif id == 1:
-		$ErrorInfoLabel.text = ""
-		$Code.text = ""
-		_change_current_filename("","No shader file selected")
-		var shader_template: String = canvas_item_shader_template
-		_load_shader_from_code(shader_template)
-		$Code.text = shader_template
-	elif id == 2:
 		$SaveScreenshotDialog.popup()
 		#$SaveScreenshotDialog.popup()
 	pass
@@ -139,7 +128,12 @@ func _create_new_shader() -> void:
 func _on_save_screenshot_dialog_file_selected(path: String) -> void:
 	await RenderingServer.frame_post_draw
 	var image: Image = get_viewport().get_texture().get_image()
-	image = image.get_region(Rect2i( Vector2i(552,48) , Vector2i(600,600) ))
+	var image_size: Vector2 = get_viewport().get_texture().get_image().get_size()
+	var image_upscale: Vector2 = image_size / Vector2(1152, 648)
+	var canvas_center: Vector2 = $Canvas.position + $Canvas.size/2
+	var canvas_pos: Vector2 = canvas_center - $Canvas.size * $Canvas.scale/2
+	var original_rect: Rect2i = Rect2i( canvas_pos*image_upscale, $Canvas.size * $Canvas.scale*image_upscale)
+	image = image.get_region(original_rect)
 	if path.get_extension() == "png":
 		image.save_png(path)
 	elif path.get_extension() == "jpg":
@@ -154,6 +148,8 @@ func _setup_file_menu() -> void:
 	# Create options
 	$FileMenu.get_popup().add_item("Open File...")
 	$FileMenu.get_popup().add_item("Save File As...")
+	$FileMenu.get_popup().add_item("Create New empty Shader")
+	$FileMenu.get_popup().add_item("Load Shader Template")
 	# Connet to decision function
 	$FileMenu.get_popup().id_pressed.connect(_on_file_items_pressed)
 	pass
@@ -163,6 +159,15 @@ func _on_file_items_pressed(id: int) -> void:
 		_on_open_file_pressed()
 	elif id == 1:
 		_on_save_file_pressed()
+	elif id == 2:
+		_create_new_shader()
+	elif id == 3:
+		$Canvas/ErrorInfoLabel.text = ""
+		$Code.text = ""
+		_change_current_filename("","No shader file selected")
+		var shader_template: String = canvas_item_shader_template
+		_load_shader_from_code(shader_template)
+		$Code.text = shader_template
 	pass
 
 # > SHADER LOADING ---------------------------------------------------------------------------------
@@ -181,10 +186,10 @@ func _load_shader_from_file(shader_file: String) -> void:
 	var f: FileAccess
 	var shader_text: String
 	if shader_file.is_empty():
-		$ErrorInfoLabel.text = "No shader selected or programmed"
+		$Canvas/ErrorInfoLabel.text = "No shader selected or programmed"
 		shader_text = ""
 	else:
-		$ErrorInfoLabel.text = ""
+		$Canvas/ErrorInfoLabel.text = ""
 		f = FileAccess.open(shader_file, FileAccess.READ)
 		shader_text = f.get_as_text()
 		f.close()
@@ -245,19 +250,32 @@ func _on_window_focus_out() -> void:
 """
 
 # > CODE FONT BUTTONS ------------------------------------------------------------------------------
+var font_size_step: int = 4
+
 # func _on_increase_font_pressed() - Called to increase (+16) the code's fontsize
 func _on_increase_font_pressed() -> void:
 	var font_size: int = $Code.get_theme_font_size("font_size")
-	if font_size+4 < 64:
-		$Code.add_theme_font_size_override("font_size", font_size+4)
+	if font_size+font_size_step < 64:
+		$Code.add_theme_font_size_override("font_size", font_size+font_size_step)
 	pass
 
 # func _on_decrease_font_pressed() - Called to decrease (-16) the code's fontsize
 func _on_decrease_font_pressed() -> void:
 	var font_size: int = $Code.get_theme_font_size("font_size")
-	if font_size-4 > 0:
-		$Code.add_theme_font_size_override("font_size", font_size-4)
+	if font_size-font_size_step > 0:
+		$Code.add_theme_font_size_override("font_size", font_size-font_size_step)
 	pass
+
+# > CANVAS -----------------------------------------------------------------------------------------
+func _on_moving_canvas(current_mouse_pos: Vector2) -> void:
+	$Canvas.position = current_mouse_pos - $Canvas.size/2
+	pass
+
+func _on_scaledown_canvas() -> void:
+	$Canvas.scale *= 0.9
+
+func _on_scaleup_canvas() -> void:
+	$Canvas.scale *= 1.1
 
 # Called when an InputEvent is detected.
 # Used to manage shortcuts.
@@ -269,4 +287,13 @@ func _unhandled_input(_event: InputEvent) -> void:
 			else:
 				_on_save_file_as_dialog_file_selected(current_file_name)
 			#print("Saving at... ", current_file_name)
+			pass
+		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			_on_moving_canvas(get_global_mouse_position())
+			pass
+		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_WHEEL_DOWN):
+			_on_scaledown_canvas()
+			pass
+		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_WHEEL_UP):
+			_on_scaleup_canvas()
 			pass

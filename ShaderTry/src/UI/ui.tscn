@@ -49,14 +49,13 @@ offset_left = 552.0
 offset_top = 48.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(300, 300)
 
-[node name="ErrorInfoLabel" type="Label" parent="." unique_id=1966896237]
+[node name="ErrorInfoLabel" type="Label" parent="Canvas" unique_id=1966896237]
 custom_maximum_size = Vector2(600, 600)
 layout_mode = 0
-offset_left = 552.0
-offset_top = 48.0
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_right = 600.0
+offset_bottom = 600.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 24
