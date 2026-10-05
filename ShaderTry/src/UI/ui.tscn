@@ -67,22 +67,14 @@ autowrap_mode = 3
 
 [node name="CurrentFileName" type="Label" parent="." unique_id=397579558]
 layout_mode = 0
-offset_left = 448.0
+offset_left = 246.0
 offset_top = -1.0
-offset_right = 628.0
+offset_right = 426.0
 offset_bottom = 31.0
 theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 24
 text = "Current File name"
 vertical_alignment = 1
-
-[node name="OpenFile" type="Button" parent="." unique_id=1944326766]
-layout_mode = 0
-offset_right = 73.0
-offset_bottom = 26.0
-theme_override_fonts/font = ExtResource("1_1mc41")
-theme_override_font_sizes/font_size = 32
-text = "Open File..."
 
 [node name="OpenFileDialog" type="FileDialog" parent="." unique_id=33303964]
 oversampling_override = 1.0
@@ -93,15 +85,6 @@ display_mode = 1
 access = 2
 filters = PackedStringArray("*.gdshader")
 
-[node name="SaveFile" type="Button" parent="." unique_id=1504926254]
-layout_mode = 0
-offset_left = 110.0
-offset_right = 221.0
-offset_bottom = 31.0
-theme_override_fonts/font = ExtResource("1_1mc41")
-theme_override_font_sizes/font_size = 32
-text = "Save File As..."
-
 [node name="SaveFileAsDialog" type="FileDialog" parent="." unique_id=733540765]
 oversampling_override = 1.0
 position = Vector2i(288, 93)
@@ -111,13 +94,24 @@ filters = PackedStringArray("*.gdshader")
 
 [node name="ShaderMenu" type="MenuButton" parent="." unique_id=475874952]
 layout_mode = 0
-offset_left = 248.0
-offset_right = 372.0
+offset_left = 46.0
+offset_right = 170.0
 offset_bottom = 32.0
 theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 32
 text = "Shader"
 flat = false
+switch_on_hover = true
+
+[node name="FileMenu" type="MenuButton" parent="." unique_id=287960332]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_fonts/font = ExtResource("1_1mc41")
+theme_override_font_sizes/font_size = 32
+text = "File"
+flat = false
+switch_on_hover = true
 
 [node name="SaveScreenshotDialog" type="FileDialog" parent="." unique_id=993473352]
 oversampling_override = 1.0
@@ -128,8 +122,8 @@ filters = PackedStringArray("*.png", "*.jpg")
 
 [node name="Mode" type="Button" parent="." unique_id=61349584]
 layout_mode = 0
-offset_left = 372.0
-offset_right = 432.0
+offset_left = 170.0
+offset_right = 230.0
 offset_bottom = 32.0
 theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 32
@@ -157,9 +151,7 @@ text = "-"
 
 [node name="PopupMenu" type="PopupMenu" parent="." unique_id=1143529671]
 
-[connection signal="pressed" from="OpenFile" to="." method="_on_open_file_pressed"]
 [connection signal="file_selected" from="OpenFileDialog" to="." method="_on_open_file_dialog_file_selected"]
-[connection signal="pressed" from="SaveFile" to="." method="_on_save_file_pressed"]
 [connection signal="file_selected" from="SaveFileAsDialog" to="." method="_on_save_file_as_dialog_file_selected"]
 [connection signal="file_selected" from="SaveScreenshotDialog" to="." method="_on_save_screenshot_dialog_file_selected"]
 [connection signal="pressed" from="IncreaseFont" to="." method="_on_increase_font_pressed"]

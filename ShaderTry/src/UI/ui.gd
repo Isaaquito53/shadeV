@@ -146,19 +146,23 @@ func _on_save_screenshot_dialog_file_selected(path: String) -> void:
 		image.save_jpg(path)
 	pass
 
-# > CODE FONT BUTTONS ------------------------------------------------------------------------------
-# func _on_increase_font_pressed() - Called to increase (+16) the code's fontsize
-func _on_increase_font_pressed() -> void:
-	var font_size: int = $Code.get_theme_font_size("font_size")
-	if font_size+16 < 64:
-		$Code.add_theme_font_size_override("font_size", font_size+16)
+# > FILE MENU --------------------------------------------------------------------------------------
+func _setup_file_menu() -> void:
+	$FileMenu.get_popup().add_theme_font_size_override("font_size", 24)
+	var font:FontFile = load("res://assets/Fonts/Kenney Pixel.ttf")
+	$FileMenu.get_popup().add_theme_font_override("font", font)
+	# Create options
+	$FileMenu.get_popup().add_item("Open File...")
+	$FileMenu.get_popup().add_item("Save File As...")
+	# Connet to decision function
+	$FileMenu.get_popup().id_pressed.connect(_on_file_items_pressed)
 	pass
-
-# func _on_decrease_font_pressed() - Called to decrease (-16) the code's fontsize
-func _on_decrease_font_pressed() -> void:
-	var font_size: int = $Code.get_theme_font_size("font_size")
-	if font_size-16 > 0:
-		$Code.add_theme_font_size_override("font_size", font_size-16)
+	
+func _on_file_items_pressed(id: int) -> void:
+	if id == 0:
+		_on_open_file_pressed()
+	elif id == 1:
+		_on_save_file_pressed()
 	pass
 
 # > SHADER LOADING ---------------------------------------------------------------------------------
@@ -222,6 +226,7 @@ func _on_save_file_pressed() -> void:
 # Called when the node enters the scene tree for the first time ------------------------------------
 func _ready() -> void:
 	_create_new_shader()
+	_setup_file_menu()
 	_setup_shader_menu()
 	#xml_file = "res://assets/xmls/gdshader.xml"
 	#_read_xml()
@@ -238,6 +243,21 @@ func _on_window_focus_out() -> void:
 	visible = false
 	pass
 """
+
+# > CODE FONT BUTTONS ------------------------------------------------------------------------------
+# func _on_increase_font_pressed() - Called to increase (+16) the code's fontsize
+func _on_increase_font_pressed() -> void:
+	var font_size: int = $Code.get_theme_font_size("font_size")
+	if font_size+4 < 64:
+		$Code.add_theme_font_size_override("font_size", font_size+4)
+	pass
+
+# func _on_decrease_font_pressed() - Called to decrease (-16) the code's fontsize
+func _on_decrease_font_pressed() -> void:
+	var font_size: int = $Code.get_theme_font_size("font_size")
+	if font_size-4 > 0:
+		$Code.add_theme_font_size_override("font_size", font_size-4)
+	pass
 
 # Called when an InputEvent is detected.
 # Used to manage shortcuts.
