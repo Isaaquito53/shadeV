@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d2bqge80ltqr5"]
+
+[ext_resource type="FontFile" uid="uid://b5siosoia0qwt" path="res://assets/Fonts/Kenney Pixel.ttf" id="1_hma63"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jtxs2"]
+
+[node name="Canvas" type="ColorRect" unique_id=788490359]
+material = SubResource("ShaderMaterial_jtxs2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 648.0
+offset_top = 88.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(300, 300)
+
+[node name="ErrorInfoLabel" type="Label" parent="." unique_id=83256286]
+custom_maximum_size = Vector2(600, 600)
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 600.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_hma63")
+theme_override_font_sizes/font_size = 24
+text = "Error message display. You shouldn't be able to see this while execuiting"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
