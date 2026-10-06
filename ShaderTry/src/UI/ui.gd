@@ -97,6 +97,16 @@ func _setup_shader_menu() -> void:
 	$ShaderMenu.get_popup().add_theme_font_override("font", font)
 	# Create options
 	$ShaderMenu.get_popup().add_item("Screenshot")
+	# Shader transformations submenu
+	var transform_submenu: PopupMenu = PopupMenu.new()
+	transform_submenu.add_theme_font_size_override("font_size", 24)
+	transform_submenu.add_theme_font_override("font", font)
+	transform_submenu.add_item("Reset position")
+	transform_submenu.add_item("Reset scale")
+	transform_submenu.add_item("Reset all transformations")
+	$ShaderMenu.get_popup().add_submenu_node_item("Reset Transformations", transform_submenu)
+	# Connect shader transformations submenu  to decision function
+	transform_submenu.id_pressed.connect(_on_shader_transform_items_pressed)
 	# Connet to decision function
 	$ShaderMenu.get_popup().id_pressed.connect(_on_shader_items_pressed)
 	pass
@@ -106,6 +116,17 @@ func _on_shader_items_pressed(id: int) -> void:
 	if id == 0:
 		$SaveScreenshotDialog.popup()
 		#$SaveScreenshotDialog.popup()
+	pass
+
+# func _on_shader_transform_items_pressed - called when an item inside ShaderTransformationSubmenu is clicked
+func _on_shader_transform_items_pressed(id: int) -> void:
+	if id == 0:
+		$Canvas.position = Vector2(552,48)
+	elif id == 1:
+		$Canvas.scale = Vector2(1,1)
+	elif id == 2:
+		$Canvas.position = Vector2(552,48)
+		$Canvas.scale = Vector2(1,1)
 	pass
 
 # func _change_current_filename - Used when the shader is changed
