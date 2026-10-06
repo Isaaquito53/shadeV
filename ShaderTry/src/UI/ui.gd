@@ -121,11 +121,11 @@ func _on_shader_items_pressed(id: int) -> void:
 # func _on_shader_transform_items_pressed - called when an item inside ShaderTransformationSubmenu is clicked
 func _on_shader_transform_items_pressed(id: int) -> void:
 	if id == 0:
-		$Canvas.position = Vector2(552,48)
+		$Canvas.position = Vector2(648,88)
 	elif id == 1:
 		$Canvas.scale = Vector2(1,1)
 	elif id == 2:
-		$Canvas.position = Vector2(552,48)
+		$Canvas.position = Vector2(648,88)
 		$Canvas.scale = Vector2(1,1)
 	pass
 

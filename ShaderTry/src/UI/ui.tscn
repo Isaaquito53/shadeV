@@ -4,8 +4,16 @@
 [ext_resource type="Script" uid="uid://cdxk25lpxptg3" path="res://src/UI/ui.gd" id="1_jtxs2"]
 [ext_resource type="Script" uid="uid://d4jnhjsdc30qd" path="res://src/UI/Code.gd" id="1_kgw55"]
 [ext_resource type="CodeHighlighter" uid="uid://dhvthpsp72fl2" path="res://assets/syntax_highlights/gdshader_highlighter.tres" id="3_70r1m"]
+[ext_resource type="Theme" uid="uid://b05v7afo8315f" path="res://src/UI/buttons_style.tres" id="5_kkwrj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jtxs2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70r1m"]
+draw_center = false
+border_color = Color(0.6392157, 0.29411766, 0.5882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2u8ob"]
+draw_center = false
 
 [node name="UI" type="Control" unique_id=1333325781]
 auto_translate_mode = 2
@@ -17,36 +25,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jtxs2")
 
-[node name="Code" type="CodeEdit" parent="." unique_id=148993001]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 48.0
-offset_right = -620.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("1_1mc41")
-theme_override_font_sizes/font_size = 32
-placeholder_text = "Your shader code goes here"
-minimap_draw = true
-syntax_highlighter = ExtResource("3_70r1m")
-highlight_all_occurrences = true
-highlight_current_line = true
-gutters_draw_line_numbers = true
-indent_size = 8
-auto_brace_completion_enabled = true
-auto_brace_completion_highlight_matching = true
-script = ExtResource("1_kgw55")
-
 [node name="Canvas" type="ColorRect" parent="." unique_id=519633626]
 material = SubResource("ShaderMaterial_jtxs2")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 552.0
-offset_top = 48.0
+offset_left = 648.0
+offset_top = 88.0
+offset_right = -32.0
+offset_bottom = -32.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(300, 300)
@@ -63,6 +51,30 @@ text = "Error message display. You shouldn't be able to see this while execuitin
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="Code" type="CodeEdit" parent="." unique_id=148993001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 32.0
+offset_right = -656.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_1mc41")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_70r1m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_2u8ob")
+placeholder_text = "Your shader code goes here"
+minimap_draw = true
+syntax_highlighter = ExtResource("3_70r1m")
+highlight_all_occurrences = true
+highlight_current_line = true
+gutters_draw_line_numbers = true
+indent_size = 8
+auto_brace_completion_enabled = true
+auto_brace_completion_highlight_matching = true
+script = ExtResource("1_kgw55")
 
 [node name="CurrentFileName" type="Label" parent="." unique_id=397579558]
 layout_mode = 0
@@ -96,6 +108,7 @@ layout_mode = 0
 offset_left = 128.0
 offset_right = 256.0
 offset_bottom = 32.0
+theme = ExtResource("5_kkwrj")
 theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 32
 text = "Shader"
@@ -106,6 +119,7 @@ switch_on_hover = true
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 32.0
+theme = ExtResource("5_kkwrj")
 theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 32
 text = "File"
@@ -121,20 +135,22 @@ filters = PackedStringArray("*.png", "*.jpg")
 
 [node name="IncreaseFont" type="Button" parent="." unique_id=876161385]
 layout_mode = 0
-offset_left = 468.0
-offset_top = 600.0
-offset_right = 500.0
-offset_bottom = 632.0
+offset_left = 560.0
+offset_top = 688.0
+offset_right = 592.0
+offset_bottom = 720.0
+theme = ExtResource("5_kkwrj")
 theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 32
 text = "+"
 
 [node name="DecreaseFont" type="Button" parent="." unique_id=670481224]
 layout_mode = 0
-offset_left = 500.0
-offset_top = 600.0
-offset_right = 532.0
-offset_bottom = 632.0
+offset_left = 592.0
+offset_top = 688.0
+offset_right = 624.0
+offset_bottom = 720.0
+theme = ExtResource("5_kkwrj")
 theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 32
 text = "-"
