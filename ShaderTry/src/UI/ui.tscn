@@ -3,13 +3,10 @@
 [ext_resource type="FontFile" uid="uid://b5siosoia0qwt" path="res://assets/Fonts/Kenney Pixel.ttf" id="1_1mc41"]
 [ext_resource type="Script" uid="uid://cdxk25lpxptg3" path="res://src/UI/ui.gd" id="1_jtxs2"]
 [ext_resource type="Script" uid="uid://d4jnhjsdc30qd" path="res://src/UI/Code.gd" id="1_kgw55"]
-[ext_resource type="Shader" uid="uid://ckffxylqttmls" path="res://src/UI/example.gdshader" id="2_2u8ob"]
 [ext_resource type="CodeHighlighter" uid="uid://dhvthpsp72fl2" path="res://assets/syntax_highlights/gdshader_highlighter.tres" id="3_70r1m"]
 [ext_resource type="Theme" uid="uid://b05v7afo8315f" path="res://src/UI/buttons_style.tres" id="5_kkwrj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jtxs2"]
-shader = ExtResource("2_2u8ob")
-shader_parameter/c = 15
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70r1m"]
 draw_center = false
@@ -157,8 +154,6 @@ theme = ExtResource("5_kkwrj")
 theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 32
 text = "-"
-
-[node name="PopupMenu" type="PopupMenu" parent="." unique_id=1143529671]
 
 [connection signal="file_selected" from="OpenFileDialog" to="." method="_on_open_file_dialog_file_selected"]
 [connection signal="file_selected" from="SaveFileAsDialog" to="." method="_on_save_file_as_dialog_file_selected"]

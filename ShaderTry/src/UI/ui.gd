@@ -134,6 +134,21 @@ func _on_shader_transform_items_pressed(id: int) -> void:
 		$Canvas.scale = Vector2(1,1)
 	pass
 
+# func _on_shader_uniforms_items_pressed - called when an item inside ShaderUniformsSubMenu is clicked
+func _on_shader_uniforms_items_pressed(id: int) -> void:
+	var u_name: String = $Canvas.material.shader.get_shader_uniform_list()[id]["name"]
+	# TODO: Cleanup these nodes when changing shader
+	if not has_node(u_name):
+		var u_window: Window = preload("res://src/UniformWindow/uniform_window.tscn").instantiate()
+		u_window.name = u_name
+		u_window.title = u_name
+		u_window.id = id
+		u_window.uniform_value = $Canvas.material.get_shader_parameter(u_name)
+		u_window.position = Vector2(600,600)
+		add_child(u_window)
+	get_node(u_name).show()
+	pass
+
 # func _change_current_filename - Used when the shader is changed
 func _change_current_filename(path: String, message: String = "") -> void:
 	current_file_name = path
@@ -170,6 +185,8 @@ func _on_save_screenshot_dialog_file_selected(path: String) -> void:
 func _add_shader_uniforms() -> void:
 	for uni in $Canvas.material.shader.get_shader_uniform_list():
 		$ShaderMenu.get_popup().get_item_submenu_node(2).add_item(uni["name"])
+	if not $ShaderMenu.get_popup().get_item_submenu_node(2).id_pressed.is_connected(_on_shader_uniforms_items_pressed):
+		$ShaderMenu.get_popup().get_item_submenu_node(2).id_pressed.connect(_on_shader_uniforms_items_pressed)
 	pass
 
 # > FILE MENU --------------------------------------------------------------------------------------
