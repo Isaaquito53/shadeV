@@ -105,6 +105,11 @@ func _setup_shader_menu() -> void:
 	transform_submenu.add_item("Reset scale")
 	transform_submenu.add_item("Reset all transformations")
 	$ShaderMenu.get_popup().add_submenu_node_item("Reset Transformations", transform_submenu)
+	# Shader uniforms submenu
+	var uniforms_submenu: PopupMenu = PopupMenu.new()
+	uniforms_submenu.add_theme_font_size_override("font_size", 24)
+	uniforms_submenu.add_theme_font_override("font", font)
+	$ShaderMenu.get_popup().add_submenu_node_item("Uniforms", uniforms_submenu)
 	# Connect shader transformations submenu  to decision function
 	transform_submenu.id_pressed.connect(_on_shader_transform_items_pressed)
 	# Connet to decision function
@@ -161,6 +166,12 @@ func _on_save_screenshot_dialog_file_selected(path: String) -> void:
 		image.save_jpg(path)
 	pass
 
+# func _add_shader_uniform - Adds a new option to manipulate a uniform variable
+func _add_shader_uniforms() -> void:
+	for uni in $Canvas.material.shader.get_shader_uniform_list():
+		$ShaderMenu.get_popup().get_item_submenu_node(2).add_item(uni["name"])
+	pass
+
 # > FILE MENU --------------------------------------------------------------------------------------
 func _setup_file_menu() -> void:
 	$FileMenu.get_popup().add_theme_font_size_override("font_size", 24)
@@ -199,6 +210,10 @@ func _load_shader_from_code(shader_code: String) -> void:
 	shader.code = shader_code
 	shader_material.shader = shader
 	$Canvas.material = shader_material
+	# Reset shader uniforms submenu
+	$ShaderMenu.get_popup().get_item_submenu_node(2).clear()
+	# Load shader uniforms into the submenu
+	_add_shader_uniforms()
 	pass
 
 # func _load_shader_from_file - Loads the shader_file as a .gdshader. 
@@ -251,9 +266,9 @@ func _on_save_file_pressed() -> void:
 
 # Called when the node enters the scene tree for the first time ------------------------------------
 func _ready() -> void:
-	_create_new_shader()
 	_setup_file_menu()
 	_setup_shader_menu()
+	_create_new_shader()
 	#xml_file = "res://assets/xmls/gdshader.xml"
 	#_read_xml()
 	#_load_shader_from_file("res://src/UI/rect2.gdshader")

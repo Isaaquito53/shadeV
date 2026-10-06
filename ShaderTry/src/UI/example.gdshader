@@ -1,5 +1,7 @@
 shader_type canvas_item;
 
+uniform int c;
+
 void vertex() {
 	// Called for every vertex the material is visible on.
 	//VERTEX.y += sin(TIME * 0.5+VERTEX.y)*60.0;
