@@ -6,16 +6,10 @@
 [node name="uniform_window" type="Window" unique_id=313893098]
 oversampling_override = 1.0
 title = "Uniform"
-position = Vector2i(10, 36)
+position = Vector2i(0, 36)
 size = Vector2i(200, 100)
-sharp_corners = true
 theme_override_fonts/title_font = ExtResource("1_bi7dx")
 theme_override_font_sizes/title_font_size = 24
 script = ExtResource("2_a2gst")
 
-[node name="HSlider" type="HSlider" parent="." unique_id=307441097]
-offset_right = 200.0
-offset_bottom = 16.0
-
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
-[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

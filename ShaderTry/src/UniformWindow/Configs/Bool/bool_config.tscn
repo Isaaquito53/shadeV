@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://wm8obesejluv"]
+
+[ext_resource type="Script" uid="uid://c4oxna8nsvn1b" path="res://src/UniformWindow/Configs/Bool/bool_config.gd" id="1_k0pvn"]
+
+[node name="bool_config" type="Control" unique_id=1345506735]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k0pvn")
+
+[node name="CheckBox" type="CheckBox" parent="." unique_id=1176515998]
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 32.0
+text = "FALSE"
+
+[connection signal="toggled" from="CheckBox" to="." method="_on_check_box_toggled"]
