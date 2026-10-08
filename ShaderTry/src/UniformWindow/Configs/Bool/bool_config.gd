@@ -3,6 +3,7 @@ extends Control
 # This node can exist without being the child of a uniform_window node
 @onready var u_window: Node = get_parent()
 var u_size: Vector2 = Vector2(96,32)
+var u_type: Variant.Type
 
 func set_value(value: bool) -> void:
 	$CheckBox.button_pressed = value
