@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cn7dm0vy83bfq"]
+
+[ext_resource type="FontFile" uid="uid://b5siosoia0qwt" path="res://assets/Fonts/Kenney Pixel.ttf" id="1_5opt6"]
+[ext_resource type="Script" uid="uid://dvpjkqdev0ft2" path="res://src/UniformWindow/Configs/Texture/texture_config.gd" id="1_8abxe"]
+
+[node name="texture_config" type="Control" unique_id=1440104631]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8abxe")
+
+[node name="Button" type="Button" parent="." unique_id=1309542893]
+layout_mode = 0
+offset_right = 124.0
+offset_bottom = 32.0
+theme_override_fonts/font = ExtResource("1_5opt6")
+theme_override_font_sizes/font_size = 24
+text = "ChooseTexture"
+
+[node name="Label" type="Label" parent="." unique_id=59951878]
+layout_mode = 0
+offset_left = 132.0
+offset_right = 285.0
+offset_bottom = 32.0
+theme_override_fonts/font = ExtResource("1_5opt6")
+theme_override_font_sizes/font_size = 24
+text = "No texture selected"
+vertical_alignment = 1
+
+[node name="TextureDialog" type="FileDialog" parent="." unique_id=1833919981]
+oversampling_override = 1.0
+title = "Open a Texture"
+file_mode = 0
+display_mode = 1
+access = 2
+filters = PackedStringArray("*.png", "*.jpg")
+
+[node name="Image" type="Sprite2D" parent="." unique_id=1275388106]
+position = Vector2(131, 91)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="file_selected" from="TextureDialog" to="." method="_on_texture_dialog_file_selected"]

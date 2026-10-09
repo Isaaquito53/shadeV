@@ -23,7 +23,8 @@ func create_uniform(u_name: String, u_type: Variant.Type, u_id: int, u_value: Va
 					n_configs = 3
 				TYPE_VECTOR4, TYPE_VECTOR4I:
 					n_configs = 4
-		# TYPE_OBJECT for sampler2D
+		TYPE_OBJECT:
+			config = preload("res://src/UniformWindow/Configs/Texture/texture_config.tscn").instantiate()
 		# TODO: change vec3 and vec4 to be a Color picker instead a vector_config
 	config.u_type = u_type
 	add_child(config)
