@@ -16,6 +16,8 @@ script = ExtResource("1_1g7p6")
 layout_mode = 0
 offset_right = 420.0
 offset_bottom = 16.0
+max_value = 1.0
+step = 0.01
 
 [node name="MinValue" type="LineEdit" parent="." unique_id=823035963]
 layout_mode = 0

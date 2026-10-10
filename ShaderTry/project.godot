@@ -45,6 +45,11 @@ window/ios/hide_home_indicator=false
 window/ios/hide_status_bar=false
 window/ios/suppress_ui_gesture=false
 
+[gui]
+
+theme/default_theme_scale=1.3
+theme/custom_font="uid://b5siosoia0qwt"
+
 [input]
 
 control={

@@ -32,7 +32,7 @@ vertical_alignment = 1
 
 [node name="TextureDialog" type="FileDialog" parent="." unique_id=1833919981]
 oversampling_override = 1.0
-title = "Open a Texture"
+title = "Open a File"
 file_mode = 0
 display_mode = 1
 access = 2
