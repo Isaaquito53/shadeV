@@ -196,7 +196,7 @@ func _on_save_screenshot_dialog_file_selected(path: String) -> void:
 	await RenderingServer.frame_post_draw
 	var image: Image = get_viewport().get_texture().get_image()
 	var image_size: Vector2 = get_viewport().get_texture().get_image().get_size()
-	var image_upscale: Vector2 = image_size / Vector2(1152, 648)
+	var image_upscale: Vector2 = image_size / Vector2(1280, 720)
 	var canvas_center: Vector2 = $Canvas.position + $Canvas.size/2
 	var canvas_pos: Vector2 = canvas_center - $Canvas.size * $Canvas.scale/2
 	var original_rect: Rect2i = Rect2i( canvas_pos*image_upscale, $Canvas.size * $Canvas.scale*image_upscale)
