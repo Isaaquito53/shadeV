@@ -6,7 +6,7 @@
 [node name="uniform_window" type="Window" unique_id=313893098]
 oversampling_override = 1.0
 title = "Uniform"
-position = Vector2i(0, 36)
+position = Vector2i(0, 46)
 size = Vector2i(200, 100)
 theme_override_fonts/title_font = ExtResource("1_bi7dx")
 theme_override_font_sizes/title_font_size = 24

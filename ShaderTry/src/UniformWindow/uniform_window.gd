@@ -16,13 +16,18 @@ func create_uniform(u_name: String, u_type: Variant.Type, u_id: int, u_value: Va
 			config = preload("res://src/UniformWindow/Configs/Num/num_config.tscn").instantiate()
 		TYPE_VECTOR2, TYPE_VECTOR2I, TYPE_VECTOR3, TYPE_VECTOR3I, TYPE_VECTOR4, TYPE_VECTOR4I:
 			config = preload("res://src/UniformWindow/Configs/Vectors/vector_config.tscn").instantiate()
+			n_configs = 2
 			match u_type:
-				TYPE_VECTOR2, TYPE_VECTOR2I:
-					n_configs = 2
-				TYPE_VECTOR3, TYPE_VECTOR3I:
+				TYPE_VECTOR3I:
 					n_configs = 3
-				TYPE_VECTOR4, TYPE_VECTOR4I:
+				TYPE_VECTOR3:
+					n_configs = 1
+					config = preload("res://src/UniformWindow/Configs/Color/color_config.tscn").instantiate()
+				TYPE_VECTOR4I:
 					n_configs = 4
+				TYPE_VECTOR4: 
+					n_configs = 1
+					config = preload("res://src/UniformWindow/Configs/Color/color_config.tscn").instantiate()
 		TYPE_OBJECT:
 			config = preload("res://src/UniformWindow/Configs/Texture/texture_config.tscn").instantiate()
 		# TODO: change vec3 and vec4 to be a Color picker instead a vector_config
