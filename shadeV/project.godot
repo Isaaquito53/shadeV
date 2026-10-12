@@ -14,7 +14,8 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="ShaderTry"
+config/name="shadeV"
+config/description="Cook your own shaders and update values and changes in real time."
 config/version="1.0.0"
 run/main_scene="uid://bq7hc3axw27ld"
 config/features=PackedStringArray("4.7", "Forward Plus")
