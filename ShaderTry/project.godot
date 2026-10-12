@@ -15,14 +15,15 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="ShaderTry"
-config/version="0.1.2"
+config/version="1.0.0"
 run/main_scene="uid://bq7hc3axw27ld"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/low_processor_mode=true
 run/delta_smoothing=false
 boot_splash/show_image=false
 boot_splash/use_filter=false
-config/icon="res://icon.svg"
+boot_splash/image="uid://b7hnrk1xvam6a"
+config/icon="uid://b7hnrk1xvam6a"
 
 [autoload]
 
@@ -44,6 +45,11 @@ window/ios/allow_high_refresh_rate=false
 window/ios/hide_home_indicator=false
 window/ios/hide_status_bar=false
 window/ios/suppress_ui_gesture=false
+
+[gui]
+
+theme/default_theme_scale=1.3
+theme/custom_font="uid://b5siosoia0qwt"
 
 [input]
 

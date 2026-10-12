@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cqw5clk71j4lw"]
+
+[ext_resource type="Script" uid="uid://bc17bollma63p" path="res://src/UniformWindow/Configs/Num/num_config.gd" id="1_1g7p6"]
+[ext_resource type="FontFile" uid="uid://b5siosoia0qwt" path="res://assets/Fonts/Kenney Pixel.ttf" id="2_m6e6d"]
+
+[node name="num_config" type="Control" unique_id=1219279578]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1g7p6")
+
+[node name="HSlider" type="HSlider" parent="." unique_id=1069916869]
+layout_mode = 0
+offset_right = 420.0
+offset_bottom = 16.0
+max_value = 1.0
+step = 0.01
+
+[node name="MinValue" type="LineEdit" parent="." unique_id=823035963]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 104.0
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("2_m6e6d")
+theme_override_font_sizes/font_size = 24
+placeholder_text = "MinValue"
+
+[node name="Step" type="LineEdit" parent="." unique_id=448665372]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 16.0
+offset_right = 208.0
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("2_m6e6d")
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Step"
+
+[node name="MaxValue" type="LineEdit" parent="." unique_id=2058881006]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 16.0
+offset_right = 312.0
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("2_m6e6d")
+theme_override_font_sizes/font_size = 24
+placeholder_text = "MaxValue"
+
+[node name="Value" type="LineEdit" parent="." unique_id=893820261]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 16.0
+offset_right = 416.0
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("2_m6e6d")
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Value"
+
+[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="text_submitted" from="MinValue" to="." method="_on_min_value_text_submitted"]
+[connection signal="text_submitted" from="Step" to="." method="_on_step_text_submitted"]
+[connection signal="text_submitted" from="MaxValue" to="." method="_on_max_value_text_submitted"]
+[connection signal="text_submitted" from="Value" to="." method="_on_value_text_submitted"]

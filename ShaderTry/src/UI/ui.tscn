@@ -155,8 +155,6 @@ theme_override_fonts/font = ExtResource("1_1mc41")
 theme_override_font_sizes/font_size = 32
 text = "-"
 
-[node name="PopupMenu" type="PopupMenu" parent="." unique_id=1143529671]
-
 [connection signal="file_selected" from="OpenFileDialog" to="." method="_on_open_file_dialog_file_selected"]
 [connection signal="file_selected" from="SaveFileAsDialog" to="." method="_on_save_file_as_dialog_file_selected"]
 [connection signal="file_selected" from="SaveScreenshotDialog" to="." method="_on_save_screenshot_dialog_file_selected"]

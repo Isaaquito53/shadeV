@@ -1,5 +1,7 @@
 shader_type canvas_item;
 
+uniform sampler2D u_text;
+
 void vertex() {
 	// Called for every vertex the material is visible on.
 	//VERTEX.y += sin(TIME * 0.5+VERTEX.y)*60.0;
@@ -12,7 +14,7 @@ float randomNumber(vec2 st){
 void fragment() {
 	// Called for every pixel the material is visible on.
 	float r = 0.0;
-	COLOR.xyz=vec3(1.0,0.5,0.5);
+	COLOR=texture(u_text, UV);
 }
 
 //void light() {

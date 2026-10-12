@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://xe0qeg81x3b8"]
+
+[ext_resource type="FontFile" uid="uid://b5siosoia0qwt" path="res://assets/Fonts/Kenney Pixel.ttf" id="1_bi7dx"]
+[ext_resource type="Script" uid="uid://k2p3tx3jsyx1" path="res://src/UniformWindow/uniform_window.gd" id="2_a2gst"]
+
+[node name="uniform_window" type="Window" unique_id=313893098]
+oversampling_override = 1.0
+title = "Uniform"
+position = Vector2i(0, 46)
+size = Vector2i(200, 100)
+theme_override_fonts/title_font = ExtResource("1_bi7dx")
+theme_override_font_sizes/title_font_size = 24
+script = ExtResource("2_a2gst")
+
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]

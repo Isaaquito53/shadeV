@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ckutw3targ8cr"]
+
+[ext_resource type="Script" uid="uid://m4x3lfyipxof" path="res://src/UniformWindow/Configs/Color/color_config.gd" id="1_yjhfv"]
+
+[node name="color_config" type="Control" unique_id=1426555281]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yjhfv")
+
+[node name="ColorPicker" type="ColorPicker" parent="." unique_id=716035414]
+layout_mode = 0
+offset_right = 387.0
+offset_bottom = 683.0
+scale = Vector2(0.75, 0.75)
+
+[connection signal="color_changed" from="ColorPicker" to="." method="_on_color_picker_color_changed"]
