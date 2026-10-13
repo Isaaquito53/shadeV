@@ -34,9 +34,9 @@ You can use this app to generate grids, textures or use algorithms like raymarch
 
 <img src="screenshots/grid.png" alt="isolated" width="250" /> <img src="screenshots/cobble.png" alt="isolated" width="250" /> <img src="screenshots/space_rock.png" alt="isolated" width="250" />
 
-<img src="screenshots/cinema_fullscreen.png" alt="isolated" width="400" /> ![](screenshots/cinema_jumpscare.mp4)
+<img src="screenshots/cinema_fullscreen.png" alt="isolated" width="400" /> <video src="./screenshots/cinema_jumpscare.mp4" controls preload></video>
 
-![](screenshots/sinwave_x4.mp4)
+<video src="./screenshots/sinwave_x4.mp4" controls preload></video>
 
 ---
 
