@@ -1,3 +1,5 @@
+<img src="shadeV/assets/logo.png" alt="isolated" width="200" />
+
 # shadeV
 Cook your own shaders and update values and changes in real time.
 
