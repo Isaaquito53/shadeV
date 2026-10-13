@@ -27,6 +27,8 @@ If you have any suggestions about it, do not hesitate to let me know.
   - Use the *+* and *-* options (bottom right corner in the code section) to change the font_size.
 - **Errors:** whenever your .gdshader code has an error, it will be displayed on top of the canvas and the canvas will show the default result (blank). Sometimes the line with the error shown in the message may be wrong.
 
+<img src="screenshots/shadeV_guide.png" alt="isolated" />
+
 ### Acknowledgements
 I would like to thank Iñigo Quilez (co-creator of ShaderToy and a great inspiration for me). Without his porject and articles I would never have fallen in love with shaders and its power.
 I also want to thank kenney.nl for the free KenneyFonts (the font used in this project is Kenney Pixel).
