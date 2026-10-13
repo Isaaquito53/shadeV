@@ -29,6 +29,15 @@ If you have any suggestions about it, do not hesitate to let me know.
 
 <img src="screenshots/shadeV_guide.png" alt="isolated" />
 
+### Use cases:
+You can use this app to generate grids, textures or use algorithms like raymarching to simulate 3D objects. You can also add textures. But the most important thing is to play and enjoy!
+
+<img src="screenshots/grid.png" alt="isolated" width="300" /> <img src="screenshots/cobble.png" alt="isolated" width="300" /> <img src="screenshots/space_rock.png" alt="isolated" width="300" />
+
+<img src="screenshots/cinema_fullscreen.png" alt="isolated" width="400" /> <video width="400" height="212" controls> <source src="screenshots/cinema_jumpscare.mp4" type="video/mp4"> </video>
+
+<video controls> <source src="screenshots/sinwave_x4.mp4" type="video/mp4"> </video>
+
 ### Acknowledgements
 I would like to thank Iñigo Quilez (co-creator of ShaderToy and a great inspiration for me). Without his porject and articles I would never have fallen in love with shaders and its power.
 I also want to thank kenney.nl for the free KenneyFonts (the font used in this project is Kenney Pixel).
