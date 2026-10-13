@@ -34,9 +34,11 @@ You can use this app to generate grids, textures or use algorithms like raymarch
 
 <img src="screenshots/grid.png" alt="isolated" width="250" /> <img src="screenshots/cobble.png" alt="isolated" width="250" /> <img src="screenshots/space_rock.png" alt="isolated" width="250" />
 
-<img src="screenshots/cinema_fullscreen.png" alt="isolated" width="400" /> ![]("screenshots/cinema_jumpscare.mp4")
+<img src="screenshots/cinema_fullscreen.png" alt="isolated" width="400" /> ![](screenshots/cinema_jumpscare.mp4)
 
-![]("screenshots/sinwave_x4.mp4")
+![](screenshots/sinwave_x4.mp4)
+
+---
 
 ### Acknowledgements
 I would like to thank Iñigo Quilez (co-creator of ShaderToy and a great inspiration for me). Without his porject and articles I would never have fallen in love with shaders and its power.
