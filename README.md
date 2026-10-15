@@ -53,7 +53,11 @@ You can pronounce **shadeV** like *"sha"+"dev"* or like *"shade"+leter V*. If yo
 ---
 
 Made by Isaaquito53 aka izzqy
+
 I make videogame prototypes: https://izzqy.itch.io/
+
 I also make music:
+
 YouTube: https://www.youtube.com/@izzqy
+
 Soundcloud: https://soundcloud.com/izzqy
